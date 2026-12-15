@@ -12,6 +12,6 @@
    - `lambdas/remediation/handler.py`: Isolates compromised EC2 instances into `sg-quarantine-0000`, creates forensic EBS snapshots, revokes `0.0.0.0/0` SSH/DB ingress rules, enforces S3 `PublicAccessBlock`, and disables exposed IAM access keys—all within a `< 3s` SLA.
    - `lambdas/notification/handler.py`: Formats structured JSON alerts with Security Hub deep links and publishes to SNS for SOC email, Slack, and PagerDuty fan-out.
 
-## Local Mock Architecture
+## Local Execution Architecture
 
-For zero-cost validation and portfolio demos without provisioning live AWS resources, `lambdas/common/aws_mock.py` provides an in-memory `MockBoto3Session` compatible with the exact Lambda handlers. Running `scripts/simulate_incident.py` drives the real Python handlers and updates `console/data/incident-state.json` for the Security Incident Console.
+For zero-cost validation without provisioning live AWS resources, `lambdas/common/local_aws.py` provides an in-memory `LocalBoto3Session` compatible with the exact Lambda handlers. Running `scripts/simulate_incident.py` drives the Python handlers and updates `console/data/incident-state.json` for the Security Incident Console.

@@ -11,7 +11,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 from lambdas.classification.handler import lambda_handler as classify_handler
-from lambdas.common.aws_mock import MockBoto3Session
+from lambdas.common.local_aws import LocalBoto3Session
 from lambdas.notification.handler import lambda_handler as notify_handler
 from lambdas.remediation.handler import lambda_handler as remediate_handler
 
@@ -22,7 +22,7 @@ def _load_event(name: str) -> dict:
 
 class TestIncidentResponsePipeline(unittest.TestCase):
     def test_critical_guardduty_cryptomining_isolated_under_3s(self) -> None:
-        session = MockBoto3Session()
+        session = LocalBoto3Session()
         event = _load_event("guardduty_cryptomining_critical.json")
 
         cls_out = classify_handler(event, client_factory=session.client)
@@ -47,7 +47,7 @@ class TestIncidentResponsePipeline(unittest.TestCase):
         self.assertEqual(len(session.state.sns_messages), 1)
 
     def test_high_sg_ssh_exposure_revokes_port_22(self) -> None:
-        session = MockBoto3Session()
+        session = LocalBoto3Session()
         event = _load_event("security_group_exposure_high.json")
 
         cls_out = classify_handler(event, client_factory=session.client)
@@ -60,7 +60,7 @@ class TestIncidentResponsePipeline(unittest.TestCase):
         self.assertIn(443, ports)
 
     def test_high_s3_public_bucket_blocked(self) -> None:
-        session = MockBoto3Session()
+        session = LocalBoto3Session()
         event = _load_event("s3_public_bucket_high.json")
 
         cls_out = classify_handler(event, client_factory=session.client)
@@ -72,7 +72,7 @@ class TestIncidentResponsePipeline(unittest.TestCase):
         self.assertTrue(all(bucket["PublicAccessBlock"].values()))
 
     def test_medium_finding_notify_only(self) -> None:
-        session = MockBoto3Session()
+        session = LocalBoto3Session()
         event = _load_event("iam_mfa_medium.json")
 
         cls_out = classify_handler(event, client_factory=session.client)

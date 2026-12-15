@@ -1,4 +1,4 @@
-"""In-memory mock AWS backend for local incident response simulation and testing."""
+"""In-memory local AWS backend for incident response simulation and testing."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ def utc_now_iso() -> str:
 
 
 @dataclass
-class MockAWSState:
+class LocalAWSState:
     """Tracks Security Hub findings, EC2 security groups, instances, S3 buckets, IAM keys, and SNS messages."""
 
     findings: dict[str, dict[str, Any]] = field(default_factory=dict)
@@ -25,7 +25,7 @@ class MockAWSState:
     audit_log: list[dict[str, Any]] = field(default_factory=list)
 
     @classmethod
-    def with_defaults(cls) -> "MockAWSState":
+    def with_defaults(cls) -> "LocalAWSState":
         return cls(
             security_groups={
                 "sg-0a1b2c3d4e5f60001": {
@@ -79,15 +79,15 @@ class MockAWSState:
             iam_users={
                 "ci-deploy-bot": {
                     "UserName": "ci-deploy-bot",
-                    "AccessKeys": {"MOCK_ACCESS_KEY_0001": "Active"},
+                    "AccessKeys": {"LOCAL_ACCESS_KEY_0001": "Active"},
                     "InlinePolicies": [],
                 }
             },
         )
 
 
-class MockSecurityHubClient:
-    def __init__(self, state: MockAWSState) -> None:
+class LocalSecurityHubClient:
+    def __init__(self, state: LocalAWSState) -> None:
         self.state = state
 
     def batch_import_findings(self, Findings: list[dict[str, Any]]) -> dict[str, Any]:
@@ -133,8 +133,8 @@ class MockSecurityHubClient:
         return {"ProcessedFindings": processed, "UnprocessedFindings": []}
 
 
-class MockEC2Client:
-    def __init__(self, state: MockAWSState) -> None:
+class LocalEC2Client:
+    def __init__(self, state: LocalAWSState) -> None:
         self.state = state
 
     def describe_security_groups(self, GroupIds: list[str]) -> dict[str, Any]:
@@ -199,8 +199,8 @@ class MockEC2Client:
         return {"SnapshotId": snap_id, "State": "pending", "Description": Description}
 
 
-class MockS3Client:
-    def __init__(self, state: MockAWSState) -> None:
+class LocalS3Client:
+    def __init__(self, state: LocalAWSState) -> None:
         self.state = state
 
     def put_public_access_block(
@@ -220,8 +220,8 @@ class MockS3Client:
         return {"ResponseMetadata": {"HTTPStatusCode": 200}}
 
 
-class MockIAMClient:
-    def __init__(self, state: MockAWSState) -> None:
+class LocalIAMClient:
+    def __init__(self, state: LocalAWSState) -> None:
         self.state = state
 
     def update_access_key(
@@ -243,8 +243,8 @@ class MockIAMClient:
         return {"ResponseMetadata": {"HTTPStatusCode": 200}}
 
 
-class MockSNSClient:
-    def __init__(self, state: MockAWSState) -> None:
+class LocalSNSClient:
+    def __init__(self, state: LocalAWSState) -> None:
         self.state = state
 
     def publish(self, TopicArn: str, Subject: str, Message: str) -> dict[str, Any]:
@@ -269,20 +269,20 @@ class MockSNSClient:
         return {"MessageId": msg_id}
 
 
-class MockBoto3Session:
-    """Drop-in replacement for boto3.client(...) during local simulation/tests."""
+class LocalBoto3Session:
+    """Drop-in replacement for boto3.client(...) during local execution and tests."""
 
-    def __init__(self, state: MockAWSState | None = None) -> None:
-        self.state = state or MockAWSState.with_defaults()
+    def __init__(self, state: LocalAWSState | None = None) -> None:
+        self.state = state or LocalAWSState.with_defaults()
         self._clients = {
-            "securityhub": MockSecurityHubClient(self.state),
-            "ec2": MockEC2Client(self.state),
-            "s3": MockS3Client(self.state),
-            "iam": MockIAMClient(self.state),
-            "sns": MockSNSClient(self.state),
+            "securityhub": LocalSecurityHubClient(self.state),
+            "ec2": LocalEC2Client(self.state),
+            "s3": LocalS3Client(self.state),
+            "iam": LocalIAMClient(self.state),
+            "sns": LocalSNSClient(self.state),
         }
 
     def client(self, service_name: str) -> Any:
         if service_name not in self._clients:
-            raise ValueError(f"Unsupported mock AWS service: {service_name}")
+            raise ValueError(f"Unsupported local AWS service: {service_name}")
         return self._clients[service_name]

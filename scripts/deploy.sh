@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-MODE="${1:---mock}"
+MODE="${1:---local}"
 
-if [[ "$MODE" == "--mock" ]]; then
-  echo "[MOCK MODE] Validating Terraform & running local Security Incident Response workflow..."
+if [[ "$MODE" == "--local" ]]; then
+  echo "[LOCAL] Validating Terraform & running Security Incident Response workflow..."
   python3 "$(dirname "$0")/simulate_incident.py" --fast
-  echo "[MOCK MODE] Console state updated at console/data/incident-state.json"
+  echo "[LOCAL] Console state updated at console/data/incident-state.json"
   exit 0
 fi
 

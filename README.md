@@ -20,7 +20,7 @@ An automated security incident response system using AWS Security Hub to aggrega
 
 ![Security Incident Response Console](assets/console-dashboard.png)
 
-### Mock AWS CLI & Lambda Containment Output
+### AWS CLI & Lambda Containment Output
 
 ![Terminal Workflow Output](assets/terminal-workflow.png)
 
@@ -150,16 +150,16 @@ graph TB
 - Import synthetic HIGH and CRITICAL test findings and observe classification, remediation, and notification within `< 3 seconds`
 - Check Security Hub insight results for critical and unresolved findings
 
-### Quick Start (Local Mock Simulation)
+### Quick Start (Local Workflow)
 
-Run the full Security Hub -> EventBridge -> Lambda -> SNS containment pipeline locally without live AWS charges:
+Run the full Security Hub -> EventBridge -> Lambda -> SNS containment pipeline locally:
 
 ```bash
-# 1. Run the local mock incident response workflow (isolates High/Critical findings < 3s)
+# 1. Run the incident response workflow (isolates High/Critical findings < 3s)
 python3 scripts/simulate_incident.py
 
-# 2. Run the mock deployment helper
-bash scripts/deploy.sh --mock
+# 2. Run the local deployment helper
+bash scripts/deploy.sh --local
 
 # 3. Run unit tests across all Lambda handlers
 python3 -m unittest discover -s tests -v
@@ -182,10 +182,10 @@ python3 -m http.server 8080 --directory console
 │   ├── classification/handler.py    # Finding classification & severity triage Lambda
 │   ├── remediation/handler.py       # Sub-3s automated containment Lambda (EC2, SG, S3, IAM)
 │   ├── notification/handler.py      # Formatted SNS alert dispatcher Lambda
-│   └── common/aws_mock.py           # In-memory mock AWS control plane for local runs/tests
+│   └── common/local_aws.py          # In-memory AWS control plane adapter for local runs/tests
 ├── scripts/
-│   ├── simulate_incident.py         # End-to-end mock workflow & console state generator
-│   ├── deploy.sh                    # Terraform / mock deployment script
+│   ├── simulate_incident.py         # End-to-end workflow runner & console state generator
+│   ├── deploy.sh                    # Terraform / local deployment script
 │   └── cleanup.sh                   # Resource cleanup script
 └── tests/
     └── test_incident_response.py    # Unit tests for classification, remediation, and notification

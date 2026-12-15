@@ -13,7 +13,7 @@
 ## Operator Verification Commands
 
 ```bash
-# Run full local mock simulation
+# Run end-to-end local incident response workflow
 python3 scripts/simulate_incident.py
 
 # Run unit tests for all Lambda handlers

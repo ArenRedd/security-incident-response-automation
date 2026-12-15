@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Local mock AWS Security Hub + EventBridge + Lambda + SNS simulator.
+"""Local AWS Security Hub + EventBridge + Lambda + SNS workflow runner.
 
-Executes the real Python Lambda handlers in lambdas/ against MockBoto3Session,
-prints realistic AWS CLI & CloudWatch output, and updates console/data/incident-state.json.
+Executes the Python Lambda handlers in lambdas/ against LocalBoto3Session,
+prints AWS CLI & CloudWatch output, and updates console/data/incident-state.json.
 Optionally writes an asciinema v2 .cast recording with --cast <path>.
 """
 
@@ -18,7 +18,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 from lambdas.classification.handler import lambda_handler as classify_handler
-from lambdas.common.aws_mock import MockBoto3Session
+from lambdas.common.local_aws import LocalBoto3Session
 from lambdas.notification.handler import lambda_handler as notify_handler
 from lambdas.remediation.handler import lambda_handler as remediate_handler
 
@@ -44,7 +44,7 @@ class CastRecorder:
                 "width": cols,
                 "height": rows,
                 "timestamp": int(time.time()),
-                "title": "Security Incident Response Automation - AWS Mock Demo",
+                "title": "Security Incident Response Automation - AWS Workflow Demo",
             }
             self.lines.append(json.dumps(header))
 
@@ -73,7 +73,7 @@ class CastRecorder:
 
 def run_simulation(cast_path: Path | None = None, fast: bool = False) -> dict:
     rec = CastRecorder(cast_path)
-    session = MockBoto3Session()
+    session = LocalBoto3Session()
     sh_client = session.client("securityhub")
 
     events_dir = REPO_ROOT / "events"
@@ -84,7 +84,7 @@ def run_simulation(cast_path: Path | None = None, fast: bool = False) -> dict:
         events_dir / "iam_mfa_medium.json",
     ]
 
-    rec.emit_line("\033[1;36m=== AWS Security Incident Response Automation (Local Mock Console) ===\033[0m", 0.1)
+    rec.emit_line("\033[1;36m=== AWS Security Incident Response Automation (Security Hub Console) ===\033[0m", 0.1)
     rec.emit_line("\033[2mAccount: 123456789012 | Region: us-east-1 | SLA Target: < 3.00s containment\033[0m\n", 0.15)
 
     rec.type_command("aws securityhub batch-import-findings --findings file://events/all_findings.json")

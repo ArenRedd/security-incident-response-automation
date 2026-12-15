@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-MODE="${1:---mock}"
+MODE="${1:---local}"
 
-if [[ "$MODE" == "--mock" ]]; then
-  echo "[MOCK MODE] Cleaning up simulated state artifacts..."
+if [[ "$MODE" == "--local" ]]; then
+  echo "[LOCAL] Cleaning up local state artifacts..."
   rm -f "$(dirname "$0")/../infra/terraform/tfplan"
   rm -rf "$(dirname "$0")/../infra/terraform/.build"
-  echo "[MOCK MODE] Cleanup complete."
+  echo "[LOCAL] Cleanup complete."
   exit 0
 fi
 

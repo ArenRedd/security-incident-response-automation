@@ -7,7 +7,7 @@ from typing import Any
 
 try:
     import boto3
-except ImportError:  # pragma: no cover - local mock environments may omit boto3
+except ImportError:  # pragma: no cover - local environments may omit boto3
     boto3 = None
 
 
@@ -35,7 +35,7 @@ def _get_client(service_name: str, client_factory: Any = None) -> Any:
     if client_factory is not None:
         return client_factory(service_name)
     if boto3 is None:
-        raise RuntimeError("boto3 is required outside local mock mode")
+        raise RuntimeError("boto3 is required when no client_factory is provided")
     return boto3.client(service_name)
 
 

@@ -23,7 +23,7 @@ def _get_client(service_name: str, client_factory: Any = None) -> Any:
     if client_factory is not None:
         return client_factory(service_name)
     if boto3 is None:
-        raise RuntimeError("boto3 is required outside local mock mode")
+        raise RuntimeError("boto3 is required when no client_factory is provided")
     return boto3.client(service_name)
 
 
