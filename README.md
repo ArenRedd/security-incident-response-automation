@@ -1,5 +1,11 @@
 # Security Incident Response Automation
 
+![AWS Security Hub](https://img.shields.io/badge/AWS-Security%20Hub-FF9900?style=flat-square&logo=amazonaws&logoColor=white)
+![EventBridge](https://img.shields.io/badge/AWS-EventBridge-3F8624?style=flat-square)
+![Python](https://img.shields.io/badge/Lambda-Python%203.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![Terraform](https://img.shields.io/badge/IaC-Terraform-7B42BC?style=flat-square&logo=terraform&logoColor=white)
+[![Interactive Architecture](https://img.shields.io/badge/Interactive-Architecture-8b5cf6?style=flat-square)](https://arenredd.github.io/security-incident-response-automation/architecture.html)
+
 Automated security incident response on AWS — aggregate findings with Security Hub, trigger workflows with EventBridge, and respond with Lambda-powered classification, remediation, and notification.
 
 ## Problem
@@ -12,9 +18,19 @@ An automated security incident response system using AWS Security Hub to aggrega
 
 ## Demo & Screenshots
 
-### End-to-End Automated Containment Workflow (GIF)
+### Interactive Console & Architecture Explorer Walkthrough (GIF)
+
+<p align="center">
+  <img src="docs/demo.gif" alt="Security Incident Response Console and Architecture Walkthrough" width="840" />
+</p>
+
+### End-to-End Automated Containment CLI Workflow (GIF)
 
 ![Security Incident Response Workflow Demo](assets/demo.gif)
+
+<p align="center">
+  <img src="https://media.giphy.com/media/YO7P8VC7nlQlO/giphy.gif" alt="SOC Red Alert Auto-Containment Vibe" width="320" />
+</p>
 
 ### Security Incident Response Console
 
@@ -26,76 +42,13 @@ An automated security incident response system using AWS Security Hub to aggrega
 
 ## Architecture
 
-```mermaid
-graph TB
-    subgraph "Security Services"
-        GD[GuardDuty]
-        CONFIG[AWS Config]
-        INSPECTOR[Inspector]
-        MACIE[Macie]
-    end
+> **Interactive Architecture:** Click the diagram below to open the [live interactive architecture explorer](https://arenredd.github.io/security-incident-response-automation/architecture.html) (`architecture.html`), or read [`architecture.md`](architecture.md) for the complete 7-component breakdown.
 
-    subgraph "Security Hub"
-        SH[Security Hub]
-        FINDINGS[Findings]
-        INSIGHTS[Insights]
-    end
-
-    subgraph "Event Processing"
-        EB[EventBridge]
-        RULES[Event Rules]
-    end
-
-    subgraph "Automated Response"
-        LAMBDA1[Classification Lambda]
-        LAMBDA2[Remediation Lambda]
-        LAMBDA3[Notification Lambda]
-    end
-
-    subgraph "Notification & Escalation"
-        SNS[SNS Topic]
-        SLACK[Slack Channel]
-        EMAIL[Email Alerts]
-        TICKET[Ticketing System]
-    end
-
-    subgraph "Remediation Actions"
-        IAM[IAM Policy Updates]
-        SG[Security Groups]
-        S3[S3 Bucket Policies]
-        QUARANTINE[Resource Quarantine]
-    end
-
-    GD --> SH
-    CONFIG --> SH
-    INSPECTOR --> SH
-    MACIE --> SH
-
-    SH --> FINDINGS
-    FINDINGS --> EB
-    EB --> RULES
-
-    RULES --> LAMBDA1
-    RULES --> LAMBDA2
-    RULES --> LAMBDA3
-
-    LAMBDA1 --> SNS
-    LAMBDA2 --> IAM
-    LAMBDA2 --> SG
-    LAMBDA2 --> S3
-    LAMBDA2 --> QUARANTINE
-    LAMBDA3 --> SNS
-
-    SNS --> SLACK
-    SNS --> EMAIL
-    SNS --> TICKET
-
-    style SH fill:#FF9900
-    style EB fill:#3F8624
-    style LAMBDA1 fill:#FF9900
-    style LAMBDA2 fill:#FF9900
-    style LAMBDA3 fill:#FF9900
-```
+<p align="center">
+  <a href="https://arenredd.github.io/security-incident-response-automation/architecture.html">
+    <img src="docs/architecture.svg" alt="Security Incident Response Automation Architecture Diagram" width="100%" />
+  </a>
+</p>
 
 ## Key Features
 
@@ -171,11 +124,15 @@ python3 -m http.server 8080 --directory console
 ## Repository Structure
 
 ```text
-├── assets/                          # Demo GIF and console/terminal screenshots
+├── assets/                          # CLI demo GIF and console/terminal screenshots
 ├── console/                         # Local Security Incident Response Console UI + state JSON
-├── docs/                            # Architecture notes & SOC runbook
+├── docs/
+│   ├── architecture.svg             # Animated 7-component architecture diagram banner
+│   ├── demo.gif                     # Console & architecture explorer walkthrough GIF
 │   ├── ARCHITECTURE.md
 │   └── RUNBOOK.md
+├── architecture.html                # Interactive architecture flow explorer (AWS & Local modes)
+├── architecture.md                  # Companion component & severity routing docs
 ├── events/                          # Sample ASFF findings (GuardDuty, Config, S3, IAM)
 ├── infra/terraform/                 # Terraform IaC for Security Hub, EventBridge, Lambda, SNS, IAM
 ├── lambdas/

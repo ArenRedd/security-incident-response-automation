@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" width="1120" height="440" role="img" aria-label="SUB-3S CONTAINMENT  ·  7-COMPONENT AWS SECURITY INCIDENT PIPELINE  ·  CLICK TO LAUNCH INTERACTIVE EXPLORER">
+  <defs>
+    <pattern id="dotgrid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.85" fill="#1e293b" opacity="0.72"/>
+    </pattern>
+    <radialGradient id="bgGlow1" cx="25%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#080c14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bgGlow2" cx="78%" cy="65%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#080c14" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glowCyan" filterUnits="userSpaceOnUse" x="0" y="0" width="1120" height="500">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#38bdf8" flood-opacity="0.55"/>
+    </filter>
+    <filter id="glowPink" filterUnits="userSpaceOnUse" x="0" y="0" width="1120" height="500">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#f472b6" flood-opacity="0.5"/>
+    </filter>
+    <filter id="glowViolet" filterUnits="userSpaceOnUse" x="0" y="0" width="1120" height="500">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#a78bfa" flood-opacity="0.55"/>
+    </filter>
+    <filter id="glowAmber" filterUnits="userSpaceOnUse" x="0" y="0" width="1120" height="500">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#f59e0b" flood-opacity="0.5"/>
+    </filter>
+    <filter id="glowEmerald" filterUnits="userSpaceOnUse" x="0" y="0" width="1120" height="500">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#34d399" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="1116" height="436" rx="16" fill="#080c14" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="2" y="2" width="1116" height="436" rx="16" fill="url(#bgGlow1)"/>
+  <rect x="2" y="2" width="1116" height="436" rx="16" fill="url(#bgGlow2)"/>
+  <rect x="10" y="10" width="1100" height="420" rx="12" fill="url(#dotgrid)"/>
+  <path id="iw1" d="M 224 216 L 284 216" fill="none" stroke="#34d399" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.58"/>
+  <circle r="2.7" fill="#34d399" opacity="0.95"><animateMotion dur="2.2s" begin="0s" repeatCount="indefinite"><mpath href="#iw1"/></animateMotion></circle>
+  <g transform="translate(254,198)"><circle r="10" fill="#0b1120" stroke="#34d399" stroke-width="1.4"/><text x="0" y="3.5" text-anchor="middle" fill="#34d399" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700">1</text></g>
+  <path id="iw2" d="M 472 216 L 534 216" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.95" filter="url(#glowCyan)"/>
+  <circle r="3.6" fill="#38bdf8" opacity="0.95"><animateMotion dur="2.2s" begin="0.3s" repeatCount="indefinite"><mpath href="#iw2"/></animateMotion></circle>
+  <g transform="translate(503,198)"><circle r="10" fill="#0b1120" stroke="#38bdf8" stroke-width="1.4"/><text x="0" y="3.5" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700">2</text></g>
+  <path id="iw3" d="M 633 182 L 633 108" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.58"/>
+  <circle r="2.7" fill="#f59e0b" opacity="0.95"><animateMotion dur="2.3s" begin="0.6s" repeatCount="indefinite"><mpath href="#iw3"/></animateMotion></circle>
+  <g transform="translate(612,145)"><circle r="10" fill="#0b1120" stroke="#f59e0b" stroke-width="1.4"/><text x="0" y="3.5" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700">3</text></g>
+  <path id="iw4" d="M 732 74 L 798 74" fill="none" stroke="#f472b6" stroke-width="2.5" opacity="0.95" filter="url(#glowCyan)"/>
+  <circle r="3.6" fill="#f472b6" opacity="0.95"><animateMotion dur="2.3s" begin="0.9s" repeatCount="indefinite"><mpath href="#iw4"/></animateMotion></circle>
+  <g transform="translate(765,55)"><circle r="10" fill="#0b1120" stroke="#f472b6" stroke-width="1.4"/><text x="0" y="3.5" text-anchor="middle" fill="#f472b6" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700">4</text></g>
+  <path id="iw5" d="M 935 108 L 935 182" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.58"/>
+  <circle r="2.7" fill="#a78bfa" opacity="0.95"><animateMotion dur="2.3s" begin="1.2s" repeatCount="indefinite"><mpath href="#iw5"/></animateMotion></circle>
+  <g transform="translate(956,145)"><circle r="10" fill="#0b1120" stroke="#a78bfa" stroke-width="1.4"/><text x="0" y="3.5" text-anchor="middle" fill="#a78bfa" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700">5</text></g>
+  <path id="iw6" d="M 732 234 C 765 234, 765 358, 798 358" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.58"/>
+  <circle r="2.7" fill="#94a3b8" opacity="0.95"><animateMotion dur="2.5s" begin="1.5s" repeatCount="indefinite"><mpath href="#iw6"/></animateMotion></circle>
+  <g transform="translate(765,298)"><circle r="10" fill="#0b1120" stroke="#94a3b8" stroke-width="1.4"/><text x="0" y="3.5" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700">6</text></g>
+  <g transform="translate(40,182)">
+    <rect x="0" y="0" width="184" height="68" rx="12" fill="#0d1320" stroke="#34d399" stroke-width="1.35"/>
+    <text x="92.0" y="28" text-anchor="middle" fill="#34d399" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">Security Sources</text>
+    <text x="92.0" y="49" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">GuardDuty · Config · Macie</text>
+  </g>
+  <g transform="translate(284,182)">
+    <rect x="0" y="0" width="188" height="68" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="2" filter="url(#glowCyan)"/>
+    <text x="94.0" y="28" text-anchor="middle" fill="#38bdf8" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">AWS Security Hub</text>
+    <text x="94.0" y="49" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">ASFF Findings + Insights</text>
+  </g>
+  <g transform="translate(534,40)">
+    <rect x="0" y="0" width="198" height="68" rx="12" fill="#0d1320" stroke="#f59e0b" stroke-width="1.35"/>
+    <text x="99.0" y="28" text-anchor="middle" fill="#f59e0b" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">Classify Lambda</text>
+    <text x="99.0" y="49" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">P1 / P2 / P3 Triage</text>
+  </g>
+  <g transform="translate(534,182)">
+    <rect x="0" y="0" width="198" height="68" rx="12" fill="#111827" stroke="#fb923c" stroke-width="2" filter="url(#glowAmber)"/>
+    <text x="99.0" y="28" text-anchor="middle" fill="#fb923c" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">EventBridge Rules</text>
+    <text x="99.0" y="49" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">HIGH/CRIT vs MEDIUM</text>
+    <g transform="translate(194,4)"><circle r="10" fill="#fb923c"/><text x="0" y="3.5" text-anchor="middle" fill="#060a10" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="800">2</text></g>
+  </g>
+  <g transform="translate(798,40)">
+    <rect x="0" y="0" width="274" height="68" rx="12" fill="#111827" stroke="#f472b6" stroke-width="2" filter="url(#glowPink)"/>
+    <text x="137.0" y="28" text-anchor="middle" fill="#f472b6" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">Remediate Lambda</text>
+    <text x="137.0" y="49" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">EC2 Isolate · SG · S3 (&lt;3s)</text>
+    <g transform="translate(270,4)"><circle r="10" fill="#f472b6"/><text x="0" y="3.5" text-anchor="middle" fill="#060a10" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="800">4</text></g>
+  </g>
+  <g transform="translate(798,182)">
+    <rect x="0" y="0" width="274" height="68" rx="12" fill="#0d1320" stroke="#a78bfa" stroke-width="1.35"/>
+    <text x="137.0" y="28" text-anchor="middle" fill="#a78bfa" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">AWS Targets</text>
+    <text x="137.0" y="49" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">EC2 · EBS · SG · S3 · IAM</text>
+  </g>
+  <g transform="translate(798,324)">
+    <rect x="0" y="0" width="274" height="68" rx="12" fill="#0d1320" stroke="#94a3b8" stroke-width="1.35"/>
+    <text x="137.0" y="28" text-anchor="middle" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">Notify + SNS</text>
+    <text x="137.0" y="49" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">Slack · PagerDuty · SOC</text>
+  </g>
+  <text x="560.0" y="418" text-anchor="middle" fill="#64748b" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" letter-spacing="1.2">SUB-3S CONTAINMENT  ·  7-COMPONENT AWS SECURITY INCIDENT PIPELINE  ·  CLICK TO LAUNCH INTERACTIVE EXPLORER</text>
+</svg>
