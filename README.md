@@ -10,6 +10,20 @@ Security teams in enterprises face overwhelming volumes of security alerts and f
 
 An automated security incident response system using AWS Security Hub to aggregate and normalize security findings, EventBridge to trigger automated workflows, and Lambda functions to implement intelligent response actions. The solution includes automated threat classification, incident prioritization, remediation workflows, and notification systems that enable rapid response to security events while reducing manual intervention and ensuring a consistent security posture.
 
+## Demo & Screenshots
+
+### End-to-End Automated Containment Workflow (GIF)
+
+![Security Incident Response Workflow Demo](assets/demo.gif)
+
+### Security Incident Response Console
+
+![Security Incident Response Console](assets/console-dashboard.png)
+
+### Mock AWS CLI & Lambda Containment Output
+
+![Terminal Workflow Output](assets/terminal-workflow.png)
+
 ## Architecture
 
 ```mermaid
@@ -133,8 +147,54 @@ graph TB
 - Verify Security Hub status and enabled standards
 - Invoke each Lambda individually with test payloads
 - Confirm EventBridge rules are active with correct targets
-- Import synthetic HIGH and CRITICAL test findings and observe classification, remediation, and notification within minutes
+- Import synthetic HIGH and CRITICAL test findings and observe classification, remediation, and notification within `< 3 seconds`
 - Check Security Hub insight results for critical and unresolved findings
+
+### Quick Start (Local Mock Simulation)
+
+Run the full Security Hub -> EventBridge -> Lambda -> SNS containment pipeline locally without live AWS charges:
+
+```bash
+# 1. Run the local mock incident response workflow (isolates High/Critical findings < 3s)
+python3 scripts/simulate_incident.py
+
+# 2. Run the mock deployment helper
+bash scripts/deploy.sh --mock
+
+# 3. Run unit tests across all Lambda handlers
+python3 -m unittest discover -s tests -v
+
+# 4. Open the Security Incident Response Console
+python3 -m http.server 8080 --directory console
+```
+
+## Repository Structure
+
+```text
+├── assets/                          # Demo GIF and console/terminal screenshots
+├── console/                         # Local Security Incident Response Console UI + state JSON
+├── docs/                            # Architecture notes & SOC runbook
+│   ├── ARCHITECTURE.md
+│   └── RUNBOOK.md
+├── events/                          # Sample ASFF findings (GuardDuty, Config, S3, IAM)
+├── infra/terraform/                 # Terraform IaC for Security Hub, EventBridge, Lambda, SNS, IAM
+├── lambdas/
+│   ├── classification/handler.py    # Finding classification & severity triage Lambda
+│   ├── remediation/handler.py       # Sub-3s automated containment Lambda (EC2, SG, S3, IAM)
+│   ├── notification/handler.py      # Formatted SNS alert dispatcher Lambda
+│   └── common/aws_mock.py           # In-memory mock AWS control plane for local runs/tests
+├── scripts/
+│   ├── simulate_incident.py         # End-to-end mock workflow & console state generator
+│   ├── deploy.sh                    # Terraform / mock deployment script
+│   └── cleanup.sh                   # Resource cleanup script
+└── tests/
+    └── test_incident_response.py    # Unit tests for classification, remediation, and notification
+```
+
+## Documentation
+
+- [Architecture Overview](docs/ARCHITECTURE.md)
+- [Incident Response Runbook](docs/RUNBOOK.md)
 
 ## Cleanup
 

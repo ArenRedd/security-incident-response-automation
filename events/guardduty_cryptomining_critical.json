@@ -1,0 +1,39 @@
+{
+  "version": "0",
+  "id": "eb-7a1c9b2e-4f8d-41a0-9e3c-110022334455",
+  "detail-type": "Security Hub Findings - Imported",
+  "source": "aws.securityhub",
+  "account": "123456789012",
+  "time": "2026-12-15T05:45:10Z",
+  "region": "us-east-1",
+  "detail": {
+    "findings": [
+      {
+        "SchemaVersion": "2018-10-08",
+        "Id": "arn:aws:guardduty:us-east-1:123456789012:detector/abc123/finding/gd-crit-001",
+        "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/guardduty",
+        "GeneratorId": "guardduty",
+        "AwsAccountId": "123456789012",
+        "Types": ["TTPs/Impact:EC2/CryptoCurrency:EC2/BitcoinTool.B!DNS"],
+        "CreatedAt": "2026-12-15T05:45:08Z",
+        "UpdatedAt": "2026-12-15T05:45:08Z",
+        "Severity": {
+          "Label": "CRITICAL",
+          "Normalized": 90
+        },
+        "Title": "EC2 instance queried a known Bitcoin mining pool domain (CryptoCurrency:EC2/BitcoinTool.B!DNS)",
+        "Description": "GuardDuty detected DNS queries from prod-worker-04 to a known cryptocurrency mining pool.",
+        "Resources": [
+          {
+            "Type": "AwsEc2Instance",
+            "Id": "arn:aws:ec2:us-east-1:123456789012:instance/i-0f8e7d6c5b4a32109",
+            "Region": "us-east-1"
+          }
+        ],
+        "Workflow": {
+          "Status": "NEW"
+        }
+      }
+    ]
+  }
+}

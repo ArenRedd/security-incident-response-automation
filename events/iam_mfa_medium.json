@@ -1,0 +1,39 @@
+{
+  "version": "0",
+  "id": "eb-0d4f2e5b-7c10-44d3-6f6b-443355667788",
+  "detail-type": "Security Hub Findings - Imported",
+  "source": "aws.securityhub",
+  "account": "123456789012",
+  "time": "2026-12-15T05:48:05Z",
+  "region": "us-east-1",
+  "detail": {
+    "findings": [
+      {
+        "SchemaVersion": "2018-10-08",
+        "Id": "arn:aws:securityhub:us-east-1:123456789012:config/iam-5/finding/sh-med-004",
+        "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+        "GeneratorId": "aws-foundational-security-best-practices/v/1.0.0/IAM.5",
+        "AwsAccountId": "123456789012",
+        "Types": ["Software and Configuration Checks/Industry and Regulatory Standards"],
+        "CreatedAt": "2026-12-15T05:48:03Z",
+        "UpdatedAt": "2026-12-15T05:48:03Z",
+        "Severity": {
+          "Label": "MEDIUM",
+          "Normalized": 45
+        },
+        "Title": "IAM console user missing hardware MFA compliance check",
+        "Description": "MFA compliance drift detected for console IAM user; routed to classify and notify only.",
+        "Resources": [
+          {
+            "Type": "AwsIamUser",
+            "Id": "arn:aws:iam::123456789012:user/ops-auditor",
+            "Region": "us-east-1"
+          }
+        ],
+        "Workflow": {
+          "Status": "NEW"
+        }
+      }
+    ]
+  }
+}

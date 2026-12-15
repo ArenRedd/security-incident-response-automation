@@ -1,0 +1,39 @@
+{
+  "version": "0",
+  "id": "eb-9c3e1d4a-6b0f-43c2-7e5a-332244556677",
+  "detail-type": "Security Hub Findings - Imported",
+  "source": "aws.securityhub",
+  "account": "123456789012",
+  "time": "2026-12-15T05:47:15Z",
+  "region": "us-east-1",
+  "detail": {
+    "findings": [
+      {
+        "SchemaVersion": "2018-10-08",
+        "Id": "arn:aws:securityhub:us-east-1:123456789012:config/s3-2/finding/sh-high-003",
+        "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+        "GeneratorId": "aws-foundational-security-best-practices/v/1.0.0/S3.2",
+        "AwsAccountId": "123456789012",
+        "Types": ["Sensitive Data Identifications/PII/S3BucketPublicAccess"],
+        "CreatedAt": "2026-12-15T05:47:13Z",
+        "UpdatedAt": "2026-12-15T05:47:13Z",
+        "Severity": {
+          "Label": "HIGH",
+          "Normalized": 75
+        },
+        "Title": "S3 bucket corp-analytics-raw-prod has public read/policy access enabled",
+        "Description": "Macie and Security Hub detected public access configuration on S3 bucket corp-analytics-raw-prod.",
+        "Resources": [
+          {
+            "Type": "AwsS3Bucket",
+            "Id": "arn:aws:s3:::corp-analytics-raw-prod",
+            "Region": "us-east-1"
+          }
+        ],
+        "Workflow": {
+          "Status": "NEW"
+        }
+      }
+    ]
+  }
+}

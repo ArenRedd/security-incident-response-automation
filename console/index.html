@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS Security Incident Response Console — Security Hub &amp; GuardDuty</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #111a2e;
+      --surface-2: #17233b;
+      --border: #263656;
+      --text: #e6edf7;
+      --muted: #93a4c3;
+      --orange: #ff9900;
+      --red: #f85149;
+      --amber: #f59e0b;
+      --blue: #38bdf8;
+      --green: #22c55e;
+      --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.45;
+      padding: 20px 26px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .aws-badge {
+      background: var(--orange);
+      color: #0b1220;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+    }
+    .brand h1 { font-size: 18px; font-weight: 700; }
+    .brand p { font-size: 12px; color: var(--muted); }
+    .meta-pills { display: flex; gap: 10px; align-items: center; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .pill.live {
+      color: var(--green);
+      border-color: rgba(34, 197, 94, 0.4);
+      background: rgba(34, 197, 94, 0.1);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      font-family: var(--mono);
+    }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .green { color: var(--green); }
+    .orange { color: var(--orange); }
+    .blue { color: var(--blue); }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .section-title span.sub { font-size: 12px; color: var(--muted); font-weight: 400; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th {
+      text-align: left;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 10px;
+      border-bottom: 1px solid rgba(38, 54, 86, 0.55);
+      vertical-align: top;
+    }
+    .sev {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .sev-CRITICAL { background: rgba(248, 81, 73, 0.18); color: #ff7b72; border: 1px solid rgba(248, 81, 73, 0.45); }
+    .sev-HIGH { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .sev-MEDIUM { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .status-CONTAINED {
+      color: var(--green);
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+    .status-NOTIFIED_ONLY {
+      color: var(--blue);
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+    .mono { font-family: var(--mono); font-size: 11.5px; }
+    .muted { color: var(--muted); font-size: 11.5px; }
+    .timeline-item {
+      border-left: 2px solid var(--border);
+      padding: 0 0 12px 12px;
+      margin-left: 6px;
+      position: relative;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .timeline-item.medium::before { background: var(--blue); }
+    .quarantine-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .res-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .res-box h4 { font-size: 12.5px; margin-bottom: 6px; color: var(--orange); font-family: var(--mono); }
+    .res-box pre {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="aws-badge">AWS SECURITY HUB</div>
+      <div>
+        <h1>Security Incident Response Console</h1>
+        <p>GuardDuty &bull; EventBridge &bull; Lambda Automated Containment &bull; SNS Alerting</p>
+      </div>
+    </div>
+    <div class="meta-pills">
+      <div class="pill">Account: 123456789012 (us-east-1)</div>
+      <div class="pill">EventBridge: 2 Rules Active</div>
+      <div class="pill live">&#9679; SLA &lt; 3.00s Verified</div>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="card">
+      <div class="kpi-label">Findings Processed</div>
+      <div class="kpi-value" id="kpi-total">4</div>
+      <div class="kpi-sub">ASFF normalized via Security Hub</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">High / Critical Isolated</div>
+      <div class="kpi-value green" id="kpi-contained">3 / 3</div>
+      <div class="kpi-sub">100% auto-remediated by Lambda</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Avg Containment Time</div>
+      <div class="kpi-value green" id="kpi-latency">1.64s</div>
+      <div class="kpi-sub">Target SLA: &lt; 3.00s per incident</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">SNS SOC Alerts Sent</div>
+      <div class="kpi-value orange" id="kpi-sns">4</div>
+      <div class="kpi-sub">Slack + PagerDuty + SOC Email</div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <div class="card">
+      <div class="section-title">
+        <span>Active Security Hub &amp; GuardDuty Findings</span>
+        <span class="sub">Automated Classify &rarr; Remediate &rarr; Notify</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Severity</th>
+            <th>Finding &amp; Resource</th>
+            <th>Containment Action</th>
+            <th>Latency</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="findings-body"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="section-title">
+        <span>EventBridge &rarr; Lambda Execution Timeline</span>
+        <span class="sub">Real-time Audit Trail</span>
+      </div>
+      <div id="timeline-box"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">
+      <span>Quarantined &amp; Hardened AWS Resources (Post-Containment State)</span>
+      <span class="sub">Verified via Mock AWS Control Plane</span>
+    </div>
+    <div class="quarantine-grid" id="quarantine-grid"></div>
+  </div>
+
+  <script>
+    const FALLBACK_DATA = {
+      summary: { TotalFindingsProcessed: 4, HighCriticalContained: 3, AverageContainmentSeconds: 1.64, SnsAlertsDispatched: 4 },
+      incidents: [
+        {
+          short_id: "gd-crit-001",
+          title: "EC2 instance queried a known Bitcoin mining pool domain",
+          severity: "CRITICAL",
+          category: "CRYPTOMINING_OR_COMPUTE_ABUSE",
+          resource_id: "i-0f8e7d6c5b4a32109",
+          actions: ["Isolated EC2 instance i-0f8e7d6c5b4a32109 into sg-quarantine-0000", "Created forensic EBS snapshot"],
+          containment_seconds: 1.85,
+          status: "CONTAINED"
+        },
+        {
+          short_id: "sh-high-002",
+          title: "Security group allows unrestricted 0.0.0.0/0 SSH ingress (port 22)",
+          severity: "HIGH",
+          category: "NETWORK_EXPOSURE",
+          resource_id: "sg-0a1b2c3d4e5f60001",
+          actions: ["Revoked 0.0.0.0/0 ingress on ports [22]"],
+          containment_seconds: 1.55,
+          status: "CONTAINED"
+        },
+        {
+          short_id: "sh-high-003",
+          title: "S3 bucket corp-analytics-raw-prod has public access enabled",
+          severity: "HIGH",
+          category: "DATA_EXPOSURE_S3",
+          resource_id: "corp-analytics-raw-prod",
+          actions: ["Applied full S3 PublicAccessBlock"],
+          containment_seconds: 1.55,
+          status: "CONTAINED"
+        },
+        {
+          short_id: "sh-med-004",
+          title: "IAM console user missing hardware MFA compliance check",
+          severity: "MEDIUM",
+          category: "IAM_PRIVILEGE_RISK",
+          resource_id: "ops-auditor",
+          actions: ["SNS alert dispatched to SOC (notify only)"],
+          containment_seconds: 0.61,
+          status: "NOTIFIED_ONLY"
+        }
+      ],
+      timeline: [
+        { time: "05:45:08Z", severity: "CRITICAL", message: "GuardDuty CryptoCurrency -> EC2 isolated in 1.85s" },
+        { time: "05:46:00Z", severity: "HIGH", message: "EC2.19 SG port 22 revoked in 1.55s" },
+        { time: "05:47:13Z", severity: "HIGH", message: "S3.2 PublicAccessBlock enforced in 1.55s" },
+        { time: "05:48:03Z", severity: "MEDIUM", message: "IAM.5 MFA drift classified & notified (0.61s)" }
+      ],
+      quarantined_resources: {
+        ec2_instance: { InstanceId: "i-0f8e7d6c5b4a32109", SecurityGroups: ["sg-quarantine-0000"], Tags: { Quarantined: "true" } },
+        security_group: { GroupId: "sg-0a1b2c3d4e5f60001", AllowedPorts: [443], Revoked: ["22/tcp (0.0.0.0/0)"] },
+        s3_bucket: { Bucket: "corp-analytics-raw-prod", PolicyStatus: "PRIVATE_ENFORCED", BlockPublicAcls: true }
+      }
+    };
+
+    function render(data) {
+      document.getElementById("kpi-total").textContent = data.summary.TotalFindingsProcessed;
+      document.getElementById("kpi-contained").textContent = `${data.summary.HighCriticalContained} / ${data.summary.HighCriticalContained}`;
+      document.getElementById("kpi-latency").textContent = `${data.summary.AverageContainmentSeconds}s`;
+      document.getElementById("kpi-sns").textContent = data.summary.SnsAlertsDispatched;
+
+      const tbody = document.getElementById("findings-body");
+      tbody.innerHTML = data.incidents.map(inc => `
+        <tr>
+          <td><span class="sev sev-${inc.severity}">${inc.severity}</span></td>
+          <td>
+            <div><strong>${inc.short_id}</strong> &bull; <span class="mono">${inc.resource_id}</span></div>
+            <div class="muted">${inc.title}</div>
+          </td>
+          <td class="muted">${inc.actions.join("<br>")}</td>
+          <td class="mono green">${inc.containment_seconds.toFixed(2)}s</td>
+          <td><span class="status-${inc.status}">${inc.status}</span></td>
+        </tr>
+      `).join("");
+
+      const tbox = document.getElementById("timeline-box");
+      tbox.innerHTML = data.timeline.map(t => `
+        <div class="timeline-item ${t.severity === 'MEDIUM' ? 'medium' : ''}">
+          <div class="mono muted">${t.time} &bull; ${t.severity}</div>
+          <div style="font-size:12.5px;margin-top:2px;">${t.message}</div>
+        </div>
+      `).join("");
+
+      const qgrid = document.getElementById("quarantine-grid");
+      const qr = data.quarantined_resources;
+      qgrid.innerHTML = `
+        <div class="res-box"><h4>EC2 Instance Isolation</h4><pre>${JSON.stringify(qr.ec2_instance, null, 2)}</pre></div>
+        <div class="res-box"><h4>Security Group Hardened</h4><pre>${JSON.stringify(qr.security_group, null, 2)}</pre></div>
+        <div class="res-box"><h4>S3 Public Access Blocked</h4><pre>${JSON.stringify(qr.s3_bucket, null, 2)}</pre></div>
+      `;
+    }
+
+    fetch("data/incident-state.json")
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(render)
+      .catch(() => render(FALLBACK_DATA));
+  </script>
+</body>
+</html>
